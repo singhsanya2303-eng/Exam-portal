@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Exam Portal</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f0f2f5;
+            min-height: 100vh;
+        }
+        .navbar {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            padding: 0 30px;
+            height: 65px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        .nav-brand { color: #fff; font-size: 20px; font-weight: 700; }
+        .nav-brand span { color: #e94560; }
+        .nav-user { color: rgba(255,255,255,0.7); font-size: 14px; }
+        .container { max-width: 900px; margin: 50px auto; padding: 0 20px; }
+        .welcome-card {
+            background: linear-gradient(135deg, #1a1a2e, #0f3460);
+            border-radius: 20px;
+            padding: 40px;
+            color: #fff;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        .welcome-card::before {
+            content: '🎓';
+            position: absolute;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 80px;
+            opacity: 0.15;
+        }
+        .welcome-card h2 { font-size: 28px; margin-bottom: 8px; }
+        .welcome-card h2 span { color: #e94560; }
+        .welcome-card p { color: rgba(255,255,255,0.6); font-size: 15px; }
+        .info-row {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .info-badge {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 8px;
+            padding: 8px 16px;
+            font-size: 13px;
+            color: rgba(255,255,255,0.8);
+        }
+        .action-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .action-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 30px;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 2px solid transparent;
+            display: block;
+        }
+        .action-card:hover { transform: translateY(-4px); box-shadow: 0 15px 40px rgba(0,0,0,0.1); }
+        .action-card.primary { border-color: #e94560; }
+        .action-card.danger { border-color: #ff6b6b; }
+        .card-icon { font-size: 40px; margin-bottom: 15px; }
+        .card-title { font-size: 18px; font-weight: 700; color: #1a1a2e; margin-bottom: 8px; }
+        .card-desc { font-size: 14px; color: #666; line-height: 1.5; }
+        .card-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .btn-primary { background: #e94560; color: #fff; }
+        .btn-outline { background: transparent; color: #e94560; border: 2px solid #e94560; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">Exam<span>Portal</span></div>
+        <div class="nav-user">👤 {{ user.username }}</div>
+    </nav>
+    <div class="container">
+        <div class="welcome-card">
+            <h2>Welcome back, <span>{{ user.username }}</span>! 👋</h2>
+            <p>University Examination Management System — Session 2024–25</p>
+            <div class="info-row">
+                <div class="info-badge">📅 Current Session: 2024–25</div>
+                <div class="info-badge">✅ Account Active</div>
+            </div>
+        </div>
+        <div class="action-cards">
+            <a href="{% url 'exam_form' %}" class="action-card primary">
+                <div class="card-icon">📝</div>
+                <div class="card-title">Fill Exam Form</div>
+                <div class="card-desc">Submit your examination form with your course details, year, and contact information.</div>
+                <span class="card-btn btn-primary">Fill Now →</span>
+            </a>
+            <a href="{% url 'logout' %}" class="action-card danger">
+                <div class="card-icon">🚪</div>
+                <div class="card-title">Logout</div>
+                <div class="card-desc">Securely logout from your account. Make sure to save your work before leaving.</div>
+                <span class="card-btn btn-outline">Logout</span>
+            </a>
+        </div>
+    </div>
+</body>
+</html>
